@@ -8,9 +8,9 @@ import ExploreMoreLinks from "@/components/landing/ExploreMoreLinks";
 import { WHATSAPP_URL, GOOGLE_MAPS_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Surf Lessons in Canggu, Bali | Surfing With Rocky",
+  title: "Surf Lessons Canggu | From 400K IDR | Surfing With Rocky",
   description:
-    "Book surf lessons in Canggu, Bali with Rocky at Batu Bolong Beach. Professional instruction for beginners. From 400K IDR. WhatsApp to book today.",
+    "Surf lessons in Canggu at Batu Bolong with Rocky, an ex-lifeguard rated 5.0 by 82 students. 90-min beginner sessions from 400K IDR. Book via WhatsApp.",
   keywords: [
     "surf lessons Canggu",
     "surf lessons Canggu Bali",
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     canonical: "https://surfingwithrocky.com/surf-lessons-canggu/",
   },
   openGraph: {
-    title: "Surf Lessons in Canggu, Bali | Surfing With Rocky",
+    title: "Surf Lessons Canggu | From 400K IDR | Surfing With Rocky",
     description:
-      "Book surf lessons in Canggu, Bali with Rocky at Batu Bolong Beach. Professional instruction for beginners. From 400K IDR.",
+      "Surf lessons in Canggu at Batu Bolong with Rocky, an ex-lifeguard rated 5.0 by 82 students. 90-min beginner sessions from 400K IDR. Book via WhatsApp.",
     type: "website",
     locale: "en_US",
     url: "https://surfingwithrocky.com/surf-lessons-canggu/",
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Surf Lessons in Canggu, Bali | Surfing With Rocky",
+    title: "Surf Lessons Canggu | From 400K IDR | Surfing With Rocky",
     description:
-      "Book surf lessons in Canggu, Bali with Rocky at Batu Bolong Beach. Professional instruction for beginners. From 400K IDR.",
+      "Surf lessons in Canggu at Batu Bolong with Rocky, an ex-lifeguard rated 5.0 by 82 students. 90-min beginner sessions from 400K IDR. Book via WhatsApp.",
   },
 };
 
@@ -166,6 +166,13 @@ const JSON_LD = {
   },
   serviceType: "Surf Instruction",
   areaServed: "Canggu, Bali",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "82",
+    bestRating: "5",
+    worstRating: "1",
+  },
   offers: [
     {
       "@type": "Offer",
