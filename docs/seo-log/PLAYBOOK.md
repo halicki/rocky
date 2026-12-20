@@ -1,4 +1,4 @@
-# SEO Action Playbook — v7
+# SEO Action Playbook — v9
 
 Heurystyka wyboru **jednej** akcji dziennie. Agent przechodzi reguły od góry i wybiera **pierwszą**, która pasuje.
 
@@ -76,6 +76,15 @@ bez zapisu: 11-22 HOLD → 11-23 Rule 7 (ticket) → 11-24 HOLD („counter 0" p
 ticketu Rule 7 i bez META-runu); dzień Rule 7 lub Rule 8 zeruje licznik.** Poprawka niczego nie
 luzuje (ani nie zaostrza) — nie zmienia treści Rule 8, progów ani budżetów, tylko nazywa rachunek,
 którym pętla już się posługuje, żeby kolejny przebieg nie liczył go inaczej.
+>
+> **v9 (2026-12-20): Rule 4 dostaje bramkę pozycji z Kroku 0 — strona rank-bound (>10) to nie kandydat CTR rescue.**
+> Jedna poprawka, dowody zamknięte. Warunek Rule 4 (≥20 impr, CTR <2%, 14 dni) nie mówi nic o
+> pozycji, ale tabela Kroku 0 w Rule 1 kieruje do Rule 4 tylko pozycje **5–10** z zerem kliknięć.
+> Logi od 11-11 (tabela stron z adnotacją „rank-bound" dla kids 41.4, seminyak 23.4, beginner 45.6)
+> po 12-17, 12-18 i 12-19 („prices, private, surf-camp, seminyak, kids, near-me, `/blog/` —
+> rank-bound >20 (Krok 0), nie CTR-bound") konsekwentnie odrzucały takie strony z Rule 4 bez
+> zapisanej podstawy w samej regule. Poprawka nazywa tę praktykę (patrz Rule 4, „Bramka pozycji (v9)");
+> nie zmienia progów ≥20 impr / CTR <2% / 14 dni, nie zmienia dzisiejszego wyniku drabiny.
 
 **Świadomie NIE zapisane w v4** (dowody jeszcze w locie — zapis przed odczytem to dokładnie ten
 > błąd, dla którego powstało v3):
@@ -383,6 +392,11 @@ właścicielowi jednym zdaniem i linkiem. Zero języka konkurencyjnej strony w `
 
 **Warunek**: strona z **≥20 wyświetleniami**, **CTR < 2%** i **nie była celem CTR rescue
 w ciągu ostatnich 14 dni**.
+
+**Bramka pozycji (v9)**: Rule 4 dotyczy wyłącznie stron **CTR-bound** w rozumieniu Kroku 0
+(Rule 1) — średnia pozycja strony **≤10**. Strona z ≥20 impr i CTR <2% na pozycji >10 jest
+**rank-bound**: log zapisuje ją jako „rank-bound (Krok 0)" i kieruje do Rule 1 / Rule 1-B, nie
+przepisuje snippetu. (Zapis praktyki z logów 11-11, 12-17, 12-18, 12-19.)
 
 **Akcja**: przepisz `<title>` i `<meta description>`:
 - title: `<Primary Keyword> | <Konkretna korzyść / liczba> | Surfing With Rocky` — max 60 znaków
