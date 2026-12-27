@@ -523,7 +523,7 @@ export default function BatuBolongSurf() {
                 lets Rocky pick the best peak of the day for your level. For pricing across all
                 lesson formats — group, private, kids and multi-day packages — see the full{" "}
                 <a href="/surf-lesson-prices-bali" className="text-accent-blue underline">
-                  Bali surf lesson price guide
+                  Canggu surf lesson price guide
                 </a>
                 .
               </p>
