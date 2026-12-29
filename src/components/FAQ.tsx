@@ -35,7 +35,7 @@ const faqs: FAQItem[] = [
   {
     question: "How much does a surf lesson in Bali cost?",
     answer:
-      "A 2-hour surf lesson at Batu Bolong with Rocky's team typically runs 350,000–500,000 IDR (about 22–32 USD) per person for a small group, with private lessons priced higher. The fee covers a high-quality surfboard, zinc sun protection, water and instruction from a local Bali-certified coach. Prices stay consistent year-round and there are no hidden fees — what you confirm on WhatsApp is what you pay on the beach.",
+      "A private surf lesson at Batu Bolong with Rocky costs 400,000 IDR (about 25 USD). A three-lesson pack is 1,050,000 IDR, a couples lesson is 750,000 IDR for two people, and groups of three or more are quoted individually. The fee covers a high-quality surfboard, zinc sun protection, water and instruction from a local Bali-certified coach. Prices stay consistent year-round and there are no hidden fees — what you confirm on WhatsApp is what you pay on the beach.",
     links: [
       { href: "/surf-lesson-prices-bali", text: "See full surf lesson prices in Bali" },
       { href: "/blog/how-much-surf-lesson-cost-bali", text: "Read: how much a surf lesson costs in Bali" },
