@@ -1,4 +1,4 @@
-# SEO Action Playbook — v9
+# SEO Action Playbook — v10
 
 Heurystyka wyboru **jednej** akcji dziennie. Agent przechodzi reguły od góry i wybiera **pierwszą**, która pasuje.
 
@@ -85,6 +85,14 @@ którym pętla już się posługuje, żeby kolejny przebieg nie liczył go inacz
 > rank-bound >20 (Krok 0), nie CTR-bound") konsekwentnie odrzucały takie strony z Rule 4 bez
 > zapisanej podstawy w samej regule. Poprawka nazywa tę praktykę (patrz Rule 4, „Bramka pozycji (v9)");
 > nie zmienia progów ≥20 impr / CTR <2% / 14 dni, nie zmienia dzisiejszego wyniku drabiny.
+>
+> **v10 (2026-12-31): Rule 4 — stan crawlu sprawdza się przez API; założenie v7 było błędne.**
+> Jedna poprawka, dowody zamknięte. v7 zapisało, że Routine nie ma URL Inspection, więc crawl jest
+> domyślnie „unknown". Log 12-24 pokazał, że poświadczenia GSC pętli obsługują
+> `urlInspection.index.inspect`, a logi 12-25…12-30 użyły tego odczytu w każdym przebiegu; 12-30
+> odrzucił na jego podstawie drugi rescue `/surf-lessons-canggu/` (ostatni crawl 11-02, rescue
+> 12-16). Poprawka zastępuje „Uwagę (v7)" w Rule 4. Nie zmienia progów (≥20 impr, CTR <2%,
+> 14 dni, pozycja ≤10) i nie odblokowuje dziś żadnej strony.
 
 **Świadomie NIE zapisane w v4** (dowody jeszcze w locie — zapis przed odczytem to dokładnie ten
 > błąd, dla którego powstało v3):
@@ -403,14 +411,16 @@ przepisuje snippetu. (Zapis praktyki z logów 11-11, 12-17, 12-18, 12-19.)
 - description: 140–155 znaków, query + rok/cena/liczba + CTA (np. "Book via WhatsApp")
 - dodaj `aggregateRating` w schema jeśli nie ma
 
-**Uwaga (v7)**: w Routine (brak przeglądarki i URL Inspection) stan crawlu po rescue jest
-domyślnie **„unknown"**. Log wpisuje `crawl: unknown`, a odczyt „0 kliknięć przed potwierdzonym
-re-crawlem" **nie jest werdyktem porażki** (jak 11-11/11-12). Crawl jest „potwierdzony" tylko
-datą `lastCrawlTime` z URL Inspection właściciela, zapisaną w logu (jak addendum 11-02). To
-zapis praktyki — nie zmienia progów (≥20 impr, CTR <2%, 14 dni).
+**Uwaga (v10, zastępuje v7)**: stan crawlu sprawdza się przez URL Inspection API
+(`searchconsole.urlInspection.index.inspect`, `siteUrl: sc-domain:surfingwithrocky.com`, te same
+poświadczenia co snapshot; zapytania równolegle, po kilka naraz). Log zapisuje `coverageState` i
+`lastCrawlTime`:
+- `lastCrawlTime` **po** dacie deployu rescue → crawl potwierdzony, odczyt się liczy.
+- `lastCrawlTime` **przed** deployem albo brak → „0 kliknięć" **nie jest werdyktem porażki**.
+- API niedostępne lub błąd → `crawl: unknown`, traktowany jak crawl niepotwierdzony.
 
-**Uwaga**: jeśli strona miała CTR rescue i po 14 dniach dalej 0% CTR — sprawdź Google Cache
-(czy nowy title w ogóle się zaindeksował) zanim zrobisz kolejny rescue.
+**Uwaga**: jeśli strona miała CTR rescue i po 14 dniach dalej 0% CTR, drugi rescue wymaga
+potwierdzonego crawlu pierwszego (wyżej).
 
 ---
 
